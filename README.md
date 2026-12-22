@@ -1,6 +1,8 @@
-# Text-to-SQL Agent: State-of-the-Art Multi-Agent Architecture
+# Text-to-SQL agent with LangGraph: decompose, retrieve, generate, correct (DRGC)
 
-A production-ready Text-to-SQL system implementing the DRGC (Decomposition-Retrieval-Generation-Correction) framework for handling complex enterprise database queries.
+A multi-agent text-to-SQL system that turns natural-language questions into SQL. A planner breaks the question into steps, a schema linker picks the relevant tables, a generator writes the query, and a critic runs it and sends errors back for up to three retries. It uses LangGraph, Groq-hosted Llama models and ChromaDB, with a Streamlit UI and a FastAPI endpoint.
+
+The article behind this repo: [Architecting text-to-SQL agents for enterprise complexity](https://pub.towardsai.net/architecting-state-of-the-art-text-to-sql-agents-for-enterprise-complexity-629c5c5197b8) (Towards AI).
 
 ![Architecture](https://img.shields.io/badge/Architecture-Multi--Agent-blue)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Powered-green)
@@ -96,10 +98,11 @@ The system implements a **DRGC (Decomposition-Retrieval-Generation-Correction)**
 
 ### Setup
 
-1. **Clone or create the project directory:**
+1. **Clone the repository:**
 
-```powershell
-cd "c:\Users\Subrata Samanta\Desktop\Medium\code"
+```bash
+git clone https://github.com/subrata-samanta/text-to-sql-drgc-agent.git
+cd text-to-sql-drgc-agent
 ```
 
 2. **Create virtual environment:**
@@ -132,8 +135,6 @@ ENABLE_SEMANTIC_CACHE=true
 ENABLE_DYNAMIC_FEW_SHOT=true
 ```
 
-**📝 See [GROQ_SETUP.md](GROQ_SETUP.md) for detailed Groq configuration instructions.**
-
 5. **Setup database and examples:**
 
 ```powershell
@@ -149,8 +150,6 @@ python setup_db.py --source ./data/your_data.xlsx
 # Initialize the vector store with examples
 python -c "from tools import seed_examples; seed_examples()"
 ```
-
-**📝 See [DATA_LOADER_GUIDE.md](DATA_LOADER_GUIDE.md) for detailed instructions on loading your data.**
 
 ## ⚡ Quick Start
 
@@ -563,3 +562,9 @@ For issues or questions:
 - [ChromaDB](https://www.trychroma.com/) - Vector store
 - [Streamlit](https://streamlit.io/) - Web UI
 - [FastAPI](https://fastapi.tiangolo.com/) - REST API
+
+## Related projects
+
+- [universal-text2sql](https://github.com/subrata-samanta/universal-text2sql): text-to-SQL agent that works out the schema and join paths of any SQLAlchemy database by itself
+- [ai-ready-retail-data-genie-demo](https://github.com/subrata-samanta/ai-ready-retail-data-genie-demo): messy retail data turned into a semantic layer Databricks Genie can query
+- [genie_dab_demo](https://github.com/subrata-samanta/genie_dab_demo): CI/CD for a Databricks Genie space with GitHub Actions and bundles
